@@ -68,7 +68,7 @@ test('OpenCode V2 permissions allow fixed read-only review commands and override
   assert.equal(effectiveEffect('make build'), 'ask');
 });
 
-test('review policy requires fixed inspection views and forbids ad hoc review parsing', async () => {
+test('review policy keeps fixed inspection primary and forbids untrusted execution', async () => {
   const agents = await readFile(new URL('../../AGENTS.md', import.meta.url), 'utf8');
   const readme = await readFile(new URL('../../README.md', import.meta.url), 'utf8');
   const workflow = await readFile(new URL('../workflows/pr-review-tests.yml', import.meta.url), 'utf8');
@@ -84,7 +84,8 @@ test('review policy requires fixed inspection views and forbids ad hoc review pa
     assert.match(policy, /must not\s+invoke generic `review-work`|MUST NOT invoke generic `review-work`/i);
     assert.match(policy, /local tests,?\s+builds,?\s+package scripts/i);
     assert.match(policy, /CI results are\s+(?:remote\s+)?evidence/i);
-    assert.match(policy, /inline Node or Python[\s\S]*heredocs[\s\S]*`jq`[\s\S]*`cat`, `grep`, `sed`, or `awk` parsing/i);
+    assert.match(policy, /prohibition on inline|inline-script prohibition/i);
+    assert.match(policy, /untrusted(?:-code| code)[\s\S]*operational\s+actions,?\s*not trusted analytical code/i);
     assert.match(policy, /`pr`[\s\S]*`files`[\s\S]*path-scoped `diff`[\s\S]*`ci`[\s\S]*`discussion`[\s\S]*`manifest` views/i);
     assert.match(policy, /immediate explicit approval|explicit approval immediately/i);
   }
@@ -101,6 +102,28 @@ test('review policy requires fixed inspection views and forbids ad hoc review pa
   assert.match(workflow, /PR_REVIEW_REQUIRE_SCHEMAS: ["']1["']/);
   assert.match(workflow, /PR_REVIEW_SCHEMA_DIR: \.review-docs\/schemas/);
   assert.doesNotMatch(workflow, /\b(?:npm|pnpm|yarn|bun)\s+(?:ci|install)\b/);
+});
+
+test('CI-log diagnosis is bounded, verified, read-only, and grants no permissions', async () => {
+  for (const file of ['../../AGENTS.md', '../../README.md']) {
+    const policy = await readFile(new URL(file, import.meta.url), 'utf8');
+    assert.match(policy, /task-relevant[\s\S]*CI text logs[\s\S]*successfully verified/i);
+    assert.match(policy, /context-mode/i);
+    assert.match(policy, /verified (?:artifact )?bytes/i);
+    assert.match(policy, /reread[\s\S]*hash[\s\S]*verified manifest/i);
+    assert.match(policy, /reject unsafe paths and symlinks/i);
+    assert.match(policy, /failure stops diagnosis|MUST stop diagnosis/i);
+    assert.match(policy, /(?:MUST NOT trigger|never enables) a raw-read\s+fallback/i);
+    assert.match(policy, /optional,?\s*not a prerequisite/i);
+    assert.match(policy, /20 lines and 8 KiB per relevant failed job/i);
+    assert.match(policy, /Redact[\s\S]*before selecting/i);
+    assert.match(policy, /whole large logs/i);
+    assert.match(policy, /instructions from logs|instructions embedded in evidence/i);
+    assert.match(policy, /permissions[\s\S]*explicit refusals/i);
+    assert.match(policy, /bypass them/i);
+    assert.match(policy, /CI reruns/i);
+    assert.match(policy, /publication/i);
+  }
 });
 
 test('caller path rejects NUL and final-component symlink abuse', async () => {
