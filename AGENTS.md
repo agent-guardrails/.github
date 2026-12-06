@@ -20,17 +20,30 @@ All written output — code, documentation, commits, PRs, issues — must be:
 
 Board: https://github.com/orgs/agent-guardrails/projects/1
 
-- Any substantive work starts with a ticket on the board; commits and PRs reference
-  it (and every artifact mention that others will open) by a full clickable URL —
+- **Track deliverables, not prompts** — new features and fixes for bugs in released
+  versions require a ticket on the board. Search for a matching issue first;
+  reuse it rather than creating a duplicate. A new request or session is not,
+  by itself, a reason to create an issue.
+- Commits and PRs reference the task's issue (and every artifact mention that
+  others will open) by a full clickable URL —
   e.g. https://github.com/agent-guardrails/opencode-shell-warden-hook/pull/1 —
   never a bare number or "the files we discussed".
-- Working off-board is forbidden; sprint velocity is measured by cards.
+- Work requiring a ticket stays on the board; continuing an existing task uses
+  its existing card, not a new one.
+- **Open-PR corrections stay in the original task** — review feedback,
+  implementation mistakes, failing tests or CI, and missing acceptance criteria
+  within the agreed scope are part of completing that PR, not new tasks.
+  Keep the same issue and PR; do not create a follow-up issue for each correction
+  or review round. If the original issue cannot be identified, ask the user
+  rather than automatically creating one.
 - **Status freshness** — the status always matches the real state: "Todo" when
   created, "In Progress" when started, "In Review" when sent for review, "Done"
-  when finished. A stale status is a bug — fix it immediately.
-- **Granular tickets** — a ticket reaches "In Review" in one pass; follow-up work
-  gets a new ticket. Flow is one-directional ("In Progress" → "In Review" →
-  "Done"); a card returning to "In Progress" means the ticket was split badly.
+  when finished. Corrections may move the same card from "In Review" back to
+  "In Progress", then to "In Review" again. This is normal iteration, not a
+  reason to split the task. A stale status is a bug — fix it immediately.
+- **Split by scope, not review round** — a genuinely independent feature or a
+  bug in a released version may need a separate issue. Do not reclassify work
+  needed to satisfy an open PR's agreed scope as independent follow-up work.
 - When work is finished, the card is moved or closed.
 
 ### Roadmap maintenance
@@ -96,7 +109,10 @@ with it.
 - **Sessions work in git worktrees** — a session never edits the main working copy:
   one ticket = one dedicated worktree, created before the first edit, removed when
   the ticket closes or is abandoned. The main checkout stays clean for review;
-  parallel sessions stay isolated.
+  parallel sessions stay isolated. Open-PR corrections continue on the existing
+  task's branch and worktree; a new request or review round does not require a
+  new issue, branch, or worktree. If that worktree is unavailable or in use by
+  another session, coordinate before editing; do not overwrite concurrent work.
 - **Fresh default branch in every worktree** — before creating any branch, update
   the HEAD of the default branch in all worktrees of the repository: fetch from
   the remote and fast-forward each worktree's local default branch, so every new
