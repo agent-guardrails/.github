@@ -85,8 +85,16 @@ boundary, security invariants), or starts a new repository or service.
 
 - An architectural choice was made (options were actually weighed) → a new ADR in
   [agent-guardrails/docs/adr/](https://github.com/agent-guardrails/docs/tree/main/adr):
-  next sequential number, MADR, one decision per file. Never edit an Accepted ADR —
-  supersede it ("Supersedes NNNN").
+  next sequential number, one decision per file.
+- New ADRs use MADR and start with `Status: Proposed`.
+- A new ADR remains proposed while its introducing PR is unmerged,
+  regardless of the status written in the file. It may be revised,
+  consolidated with other proposed ADRs, renumbered, or removed during review.
+- Acceptance takes effect only when the approved ADR is merged into
+  the default branch. Set `Status: Accepted` as part of that merge.
+- An ADR previously accepted and merged into the default branch is immutable.
+  Change its decision through a new ADR with an explicit `Supersedes NNNN`
+  reference. Opening a new PR does not make an existing accepted ADR editable.
 - Normative behavior is touched (protocol, budgets/clamps, config semantics,
   security invariants) → a design draft in
   [agent-guardrails/docs/design/](https://github.com/agent-guardrails/docs/tree/main/design),
