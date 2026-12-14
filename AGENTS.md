@@ -16,6 +16,25 @@ All written output — code, documentation, commits, PRs, issues — must be:
 - **readable** — structure, headings, paragraphs, lists, consistent style;
 - **meaningful** — every sentence adds value; filler is not allowed.
 
+### Active-contract-only documentation
+
+- New designs, ADRs, specifications, issues, and PR descriptions MUST describe
+  only the currently supported contract. Do not mention unsupported
+  configuration-schema versions, compatibility with them, or verification of
+  historical artifacts unless the user explicitly requests migration or
+  historical analysis. Existing legacy code and tests do not justify adding
+  historical context.
+- Assess support for each artifact independently: configuration-schema versions
+  are distinct from independently versioned wire protocols and modes. A supported
+  protocol or mode remains in scope even when its version number matches an
+  unsupported configuration-schema version; never ban a number alone.
+- Apply this rule during authoring and final text review before publication,
+  including delegated work. Pass it to delegated authors and reviewers; the
+  publishing agent remains responsible for checking the final text.
+- This rule does not authorize rewriting accepted ADRs or archived documents.
+  Accepted ADRs remain immutable under section 3; do not rewrite archived
+  documents as part of this instruction change.
+
 ## 2. Work is tracked on the project board
 
 Board: https://github.com/orgs/agent-guardrails/projects/1
